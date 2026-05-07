@@ -1,0 +1,400 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafafa;
+  --foreground: #0a0a0b;
+  --brand: #e8ff5a;
+  --brand-hover: #f5ff9a;
+  --surface: #ffffff;
+  --muted: #737373;
+}
+
+.dark {
+  --background: #050507;
+  --foreground: #fafafa;
+  --surface: rgba(255, 255, 255, 0.04);
+  --muted: #a3a3a3;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(232, 255, 90, 0.35);
+  color: #0a0a0b;
+}
+
+.dark ::selection {
+  background: rgba(232, 255, 90, 0.28);
+  color: #fafafa;
+}
+
+a,
+button {
+  cursor: pointer;
+}
+
+.noise-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.12) 1px, transparent 0);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.dark .noise-layer {
+  opacity: 0.16;
+}
+
+.text-gradient {
+  background: linear-gradient(105deg, #e8ff5a 0%, #fde047 32%, #22d3ee 72%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html:not(.dark) .text-gradient {
+  filter: saturate(1.05);
+}
+
+.mesh-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 20%, rgba(232, 255, 90, 0.28), transparent 50%),
+    radial-gradient(ellipse 70% 50% at 85% 10%, rgba(34, 211, 238, 0.2), transparent 45%),
+    radial-gradient(ellipse 55% 45% at 70% 85%, rgba(167, 139, 250, 0.12), transparent 50%);
+}
+
+.dark .mesh-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 12% 18%, rgba(232, 255, 90, 0.09), transparent 52%),
+    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(34, 211, 238, 0.1), transparent 48%),
+    radial-gradient(ellipse 50% 40% at 72% 88%, rgba(167, 139, 250, 0.08), transparent 50%);
+}
+
+.glass-card {
+  border: 1px solid rgba(10, 10, 11, 0.08);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(250, 250, 250, 0.88));
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 4px 24px rgba(10, 10, 11, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.dark .glass-card {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(232, 255, 90, 0.35);
+  box-shadow:
+    0 20px 60px rgba(232, 255, 90, 0.12),
+    0 4px 24px rgba(10, 10, 11, 0.08);
+}
+
+.dark .glass-card:hover {
+  border-color: rgba(232, 255, 90, 0.28);
+}
+
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 15rem;
+  border-radius: 1.75rem;
+  border: 1px solid rgba(10, 10, 11, 0.08);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(232, 255, 90, 0.14), transparent 38%),
+    linear-gradient(165deg, #ffffff 0%, #fafafa 100%);
+  padding: 1.5rem;
+  transition:
+    transform 320ms ease,
+    border-color 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.dark .feature-card {
+  border-color: rgba(255, 255, 255, 0.09);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(232, 255, 90, 0.08), transparent 36%),
+    rgba(255, 255, 255, 0.045);
+}
+
+.feature-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -30% -50% auto;
+  width: 14rem;
+  height: 14rem;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.12);
+  filter: blur(48px);
+  transition: transform 520ms ease;
+}
+
+.dark .feature-card::after {
+  background: rgba(167, 139, 250, 0.14);
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(232, 255, 90, 0.35);
+  box-shadow: 0 28px 70px rgba(10, 10, 11, 0.1);
+}
+
+.dark .feature-card:hover {
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.35);
+}
+
+.feature-card:hover::after {
+  transform: translate(-14%, -12%) scale(1.15);
+}
+
+.feature-card h3 {
+  color: #0a0a0b;
+}
+
+.dark .feature-card h3 {
+  color: #fafafa;
+}
+
+.feature-card .feat-muted {
+  color: #525252;
+}
+
+.dark .feature-card .feat-muted {
+  color: #a3a3a3;
+}
+
+.command-panel {
+  border-radius: 1.75rem;
+  border: 1px solid rgba(10, 10, 11, 0.08);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(232, 255, 90, 0.08), transparent 35%),
+    linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+  padding: 1.5rem;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 16px 56px rgba(10, 10, 11, 0.06);
+}
+
+.dark .command-panel {
+  border-color: rgba(255, 255, 255, 0.09);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(232, 255, 90, 0.06), transparent 32%),
+    rgba(255, 255, 255, 0.045);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+/* Use .command-panel for dashboard sections; .dash-input for form fields */
+.dash-input {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(10, 10, 11, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  outline: none;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.dash-input:focus {
+  border-color: rgba(232, 255, 90, 0.65);
+  box-shadow: 0 0 0 3px rgba(232, 255, 90, 0.15);
+}
+
+.dark .dash-input {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(10, 10, 12, 0.75);
+}
+
+.dark .dash-input:focus {
+  border-color: rgba(232, 255, 90, 0.45);
+  box-shadow: 0 0 0 3px rgba(232, 255, 90, 0.12);
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.9rem 1.35rem;
+  font-weight: 900;
+  font-size: 0.875rem;
+  transition:
+    transform 280ms ease,
+    box-shadow 280ms ease,
+    background 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease;
+}
+
+.primary-button {
+  background: var(--brand);
+  color: #0a0a0b;
+  box-shadow:
+    0 12px 36px rgba(232, 255, 90, 0.28),
+    0 2px 0 rgba(255, 255, 255, 0.35) inset;
+}
+
+.primary-button:hover {
+  transform: translateY(-3px);
+  background: var(--brand-hover);
+  box-shadow:
+    0 18px 48px rgba(232, 255, 90, 0.38),
+    0 2px 0 rgba(255, 255, 255, 0.45) inset;
+}
+
+.secondary-button {
+  border: 1px solid rgba(10, 10, 11, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  color: #0a0a0b;
+  backdrop-filter: blur(12px);
+}
+
+.secondary-button:hover {
+  transform: translateY(-3px);
+  border-color: rgba(232, 255, 90, 0.55);
+  background: rgba(232, 255, 90, 0.12);
+}
+
+.dark .secondary-button {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f5f5;
+}
+
+.dark .secondary-button:hover {
+  border-color: rgba(232, 255, 90, 0.45);
+  background: rgba(232, 255, 90, 0.1);
+  color: #fafafa;
+}
+
+.section-heading {
+  margin-inline: auto;
+  max-width: 52rem;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin-top: 0.75rem;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 950;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: #0a0a0b;
+}
+
+.dark .section-heading h2 {
+  color: #fafafa;
+}
+
+.section-heading p:not(.eyebrow) {
+  margin-top: 1.25rem;
+  color: #525252;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.dark .section-heading p:not(.eyebrow) {
+  color: #a3a3a3;
+}
+
+.eyebrow {
+  color: #a16207;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.dark .eyebrow {
+  color: #e8ff5a;
+}
+
+.reveal-chip {
+  animation: floatIn 700ms ease both;
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-2%, 3%) scale(1.03);
+  }
+}
+
+.animate-drift {
+  animation: drift 18s ease-in-out infinite;
+}
+
+/* Slow continuous bike drift (AmbientBikeRide) */
+@keyframes bike-cruise {
+  from {
+    transform: translate3d(-18vw, 0, 0);
+  }
+
+  to {
+    transform: translate3d(118vw, 0, 0);
+  }
+}
+
+.bike-cruise-wrap {
+  animation: bike-cruise 72s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
